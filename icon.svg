@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="skyGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="55%" stop-color="#818cf8"/>
+      <stop offset="100%" stop-color="#f472b6"/>
+    </linearGradient>
+    <linearGradient id="bodyGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fde047"/>
+      <stop offset="100%" stop-color="#fb923c"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Rounded App Tile -->
+  <rect width="512" height="512" rx="116" fill="url(#skyGrad)"/>
+
+  <!-- Soft Rainbow Halo -->
+  <path d="M96,310 A160,160 0 0,1 416,310" fill="none" stroke="#ffffff" stroke-width="26" stroke-linecap="round" opacity="0.28"/>
+  <path d="M124,310 A132,132 0 0,1 388,310" fill="none" stroke="#fde047" stroke-width="18" stroke-linecap="round" opacity="0.45"/>
+
+  <!-- Cute Wings -->
+  <ellipse cx="132" cy="306" rx="48" ry="66" transform="rotate(-22 132 306)" fill="#34d399" stroke="#2c2a4a" stroke-width="12"/>
+  <ellipse cx="380" cy="306" rx="48" ry="66" transform="rotate(22 380 306)" fill="#38bdf8" stroke="#2c2a4a" stroke-width="12"/>
+
+  <!-- Piko Bird Body -->
+  <circle cx="256" cy="285" r="132" fill="url(#bodyGrad)" stroke="#2c2a4a" stroke-width="14"/>
+
+  <!-- Cream Belly -->
+  <ellipse cx="256" cy="342" rx="78" ry="62" fill="#fffbeb"/>
+
+  <!-- Tuft / Sprout on Head -->
+  <path d="M242,155 C225,112 252,92 262,126 C276,94 304,116 274,155 Z" fill="#34d399" stroke="#2c2a4a" stroke-width="10" stroke-linejoin="round"/>
+
+  <!-- Big Sparkling Eyes -->
+  <circle cx="204" cy="252" r="32" fill="#ffffff" stroke="#2c2a4a" stroke-width="10"/>
+  <circle cx="308" cy="252" r="32" fill="#ffffff" stroke="#2c2a4a" stroke-width="10"/>
+  <circle cx="209" cy="252" r="16" fill="#2c2a4a"/>
+  <circle cx="303" cy="252" r="16" fill="#2c2a4a"/>
+  <circle cx="215" cy="244" r="6" fill="#ffffff"/>
+  <circle cx="309" cy="244" r="6" fill="#ffffff"/>
+
+  <!-- Rosy Cheeks -->
+  <ellipse cx="164" cy="288" rx="18" ry="11" fill="#fb7185" opacity="0.75"/>
+  <ellipse cx="348" cy="288" rx="18" ry="11" fill="#fb7185" opacity="0.75"/>
+
+  <!-- Cute Beak -->
+  <polygon points="240,276 272,276 256,304" fill="#f97316" stroke="#2c2a4a" stroke-width="9" stroke-linejoin="round"/>
+
+  <!-- Golden Star Badge -->
+  <polygon points="402,88 414,116 444,119 421,138 428,168 402,152 376,168 383,138 360,119 390,116" fill="#fde047" stroke="#ffffff" stroke-width="6" stroke-linejoin="round"/>
+</svg>

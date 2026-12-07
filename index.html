@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#4ea8de">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; connect-src 'self';">
+  <title>PikoLingo — Minik İngilizce Dünyası</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/svg+xml" href="icon.svg">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Decorative floating background shapes -->
+  <div class="bg-decor" aria-hidden="true">
+    <span class="cloud cloud-1">☁️</span>
+    <span class="cloud cloud-2">☁️</span>
+    <span class="sparkle sparkle-1">✨</span>
+    <span class="sparkle sparkle-2">🌟</span>
+    <span class="sparkle sparkle-3">🌈</span>
+  </div>
+
+  <!-- Top Navigation & Reward Bar -->
+  <header class="top-bar">
+    <button id="btn-home" class="nav-pill home-btn hidden" aria-label="Ana Sayfa">
+      <span class="btn-emoji">🏠</span>
+      <span class="btn-label tr-helper">Ana Sayfa</span>
+    </button>
+
+    <div class="brand-badge" id="brand-badge">
+      <img src="icon.svg" alt="PikoLingo" class="brand-mascot" style="width:28px;height:28px;border-radius:8px;vertical-align:middle;">
+      <span class="brand-title">PikoLingo</span>
+    </div>
+
+    <div class="top-actions">
+      <button id="btn-stickers" class="nav-pill star-pill" aria-label="Yıldızlarım">
+        <span class="star-icon">⭐</span>
+        <span id="star-count">0</span>
+      </button>
+      <button id="btn-parent-gate" class="nav-pill parent-btn" aria-label="Ebeveyn Ayarları" title="Ebeveyn Kilidi">
+        🔒
+      </button>
+    </div>
+  </header>
+
+  <!-- Main App Viewport -->
+  <main id="app-main" class="app-main">
+
+    <!-- HOME SCREEN -->
+    <section id="screen-home" class="screen active">
+      <div class="welcome-banner">
+        <button class="mascot-talk-btn" id="btn-mascot-greet" aria-label="Leo ile selamlaş">
+          <div class="mascot-circle">🦁</div>
+          <div class="speech-bubble">
+            <span class="en-text">Hello, friend! 👋</span>
+            <span class="tr-helper sub-text">Bana dokun!</span>
+          </div>
+        </button>
+      </div>
+
+      <div class="home-grid">
+        <button class="menu-card card-objects" data-target="objects">
+          <div class="card-icon">🍎</div>
+          <div class="card-title">Objects</div>
+          <div class="card-subtitle tr-helper">Nesneler &amp; Hayvanlar</div>
+        </button>
+
+        <button class="menu-card card-numbers" data-target="numbers">
+          <div class="card-icon">🔢</div>
+          <div class="card-title">Numbers</div>
+          <div class="card-subtitle tr-helper">Sayılar (1 - 10)</div>
+        </button>
+
+        <button class="menu-card card-greetings" data-target="greetings">
+          <div class="card-icon">👋</div>
+          <div class="card-title">Greetings</div>
+          <div class="card-subtitle tr-helper">Selamlaşmalar</div>
+        </button>
+
+        <button class="menu-card card-colors" data-target="colors">
+          <div class="card-icon">🌈</div>
+          <div class="card-title">Colors &amp; Shapes</div>
+          <div class="card-subtitle tr-helper">Renkler &amp; Şekiller</div>
+        </button>
+
+        <button class="menu-card card-animations" data-target="animations">
+          <div class="card-icon">🎬</div>
+          <div class="card-title">Mini Stories</div>
+          <div class="card-subtitle tr-helper">Kısa Animasyonlar</div>
+        </button>
+
+        <button class="menu-card card-coloring" data-target="coloring">
+          <div class="card-icon">🎨</div>
+          <div class="card-title">Coloring</div>
+          <div class="card-subtitle tr-helper">Boyama Atölyesi</div>
+        </button>
+
+        <button class="menu-card card-game" data-target="game">
+          <div class="card-icon">🎯</div>
+          <div class="card-title">Play &amp; Find</div>
+          <div class="card-subtitle tr-helper">Dinle ve Bul Oyunu</div>
+        </button>
+      </div>
+    </section>
+
+    <!-- OBJECTS SCREEN -->
+    <section id="screen-objects" class="screen">
+      <div class="section-header">
+        <h2>🍎 Objects &amp; Animals</h2>
+        <div class="category-tabs" id="object-tabs">
+          <button class="tab-btn active" data-cat="all">All ✨</button>
+          <button class="tab-btn" data-cat="animals">🐾 Animals</button>
+          <button class="tab-btn" data-cat="fruits">🍓 Fruits</button>
+          <button class="tab-btn" data-cat="toys">🚗 Everyday</button>
+        </div>
+      </div>
+      <div class="cards-grid" id="objects-grid"></div>
+    </section>
+
+    <!-- NUMBERS SCREEN -->
+    <section id="screen-numbers" class="screen">
+      <div class="section-header">
+        <h2>🔢 Numbers 1 - 10</h2>
+        <p class="tr-helper hint-text">Sayıya dokun ve birlikte sayalım!</p>
+      </div>
+      <div class="numbers-grid" id="numbers-grid"></div>
+      <div class="number-stage hidden" id="number-stage">
+        <button class="stage-close" id="btn-close-stage" aria-label="Kapat">✖</button>
+        <div class="stage-number" id="stage-num-display">1</div>
+        <div class="stage-word" id="stage-word-display">One</div>
+        <div class="stage-items" id="stage-items-display"></div>
+        <button class="replay-audio-btn" id="btn-replay-number">🔊 Listen Again</button>
+      </div>
+    </section>
+
+    <!-- GREETINGS SCREEN -->
+    <section id="screen-greetings" class="screen">
+      <div class="section-header">
+        <h2>👋 Short Greetings</h2>
+        <p class="tr-helper hint-text">Kartlara dokun, İngilizce selamlaşmayı dinle!</p>
+      </div>
+      <div class="greetings-grid" id="greetings-grid"></div>
+    </section>
+
+    <!-- COLORS & SHAPES SCREEN -->
+    <section id="screen-colors" class="screen">
+      <div class="section-header">
+        <h2>🌈 Colors &amp; Shapes</h2>
+        <p class="tr-helper hint-text">Dokun, dans etsin ve İngilizcesini söylesin!</p>
+      </div>
+      <div class="sub-section-title">🎨 Colors</div>
+      <div class="colors-grid" id="colors-grid"></div>
+      <div class="sub-section-title">🔷 Shapes</div>
+      <div class="shapes-grid" id="shapes-grid"></div>
+    </section>
+
+    <!-- MINI ANIMATIONS / STORIES SCREEN -->
+    <section id="screen-animations" class="screen">
+      <div class="section-header">
+        <h2>🎬 Mini Stories</h2>
+        <p class="tr-helper hint-text">Bir hikaye seç ve kısa animasyonu izle!</p>
+      </div>
+      <div class="story-tabs" id="story-tabs"></div>
+      <div class="story-stage-card">
+        <div id="story-stage" class="story-stage"></div>
+        <div class="story-caption" id="story-caption">Tap Play to watch!</div>
+        <button id="btn-play-story" class="big-listen-btn">
+          <span>▶️</span>
+          <span>Play Animation</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- COLORING STUDIO SCREEN -->
+    <section id="screen-coloring" class="screen">
+      <div class="section-header">
+        <h2>🎨 Coloring Studio</h2>
+        <div class="coloring-controls">
+          <div class="template-picker" id="coloring-templates"></div>
+        </div>
+      </div>
+
+      <div class="coloring-workspace">
+        <div class="palette-bar" id="color-palette" aria-label="Renk Paleti"></div>
+
+        <div class="canvas-card">
+          <div class="coloring-title-bar">
+            <span id="coloring-word-badge" class="word-badge">Butterfly 🦋</span>
+            <button id="btn-coloring-speak" class="mini-speak-btn" aria-label="Kelimeyi dinle">🔊</button>
+            <button id="btn-coloring-reset" class="mini-reset-btn" aria-label="Temizle">🧹</button>
+          </div>
+          <div id="svg-coloring-container" class="svg-container"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PLAY & FIND GAME SCREEN -->
+    <section id="screen-game" class="screen">
+      <div class="section-header">
+        <h2>🎯 Play &amp; Find!</h2>
+        <div class="category-tabs" id="game-mode-tabs">
+          <button class="tab-btn active" data-mode="objects">🍎 Objects</button>
+          <button class="tab-btn" data-mode="numbers">🔢 Numbers</button>
+          <button class="tab-btn" data-mode="colors">🌈 Colors</button>
+        </div>
+        <button class="big-listen-btn" id="btn-game-prompt">
+          <span class="speaker-pulse">🔊</span>
+          <span id="game-prompt-text">Tap to Listen!</span>
+        </button>
+      </div>
+      <div class="game-options-grid" id="game-options-grid"></div>
+      <div id="game-feedback" class="game-feedback" aria-live="polite"></div>
+    </section>
+
+    <!-- STICKERS / REWARD BOOK SCREEN -->
+    <section id="screen-stickers" class="screen">
+      <div class="section-header">
+        <h2>⭐ My Sticker Book</h2>
+        <p class="tr-helper hint-text">Oyun oynadıkça yeni çıkartmalar kazanırsın!</p>
+      </div>
+      <div class="stickers-grid" id="stickers-grid"></div>
+    </section>
+
+  </main>
+
+  <!-- Celebration Overlay (Confetti & Stars) -->
+  <div id="celebration-layer" class="celebration-layer" aria-hidden="true"></div>
+
+  <!-- Parental Gate Modal (Safety First!) -->
+  <div id="parent-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="parent-modal-title">
+    <div class="modal-card">
+      <button class="modal-close" id="btn-close-parent-modal" aria-label="Kapat">✖</button>
+
+      <!-- Gate Challenge View -->
+      <div id="parent-gate-challenge">
+        <div class="modal-icon">🛡️</div>
+        <h3 id="parent-modal-title">Ebeveyn Kilidi (Parental Gate)</h3>
+        <p class="modal-desc">Ayarlara erişmek için soruyu yanıtlayın. Çocukların yanlışlıkla ayarları değiştirmesini önler.</p>
+        <div class="math-challenge">
+          <span id="math-question">4 + 5 = ?</span>
+          <input type="number" id="math-answer" inputmode="numeric" placeholder="?" autocomplete="off">
+        </div>
+        <p id="math-error" class="error-msg hidden">Yanlış cevap, tekrar deneyin.</p>
+        <button id="btn-verify-parent" class="primary-btn">Doğrula</button>
+      </div>
+
+      <!-- Parent Settings View (Unlocked) -->
+      <div id="parent-settings-panel" class="hidden">
+        <div class="modal-icon">⚙️</div>
+        <h3>Ebeveyn Ayarları</h3>
+        <div class="safety-badge">
+          ✅ %100 Çevrimdışı • Reklamsız • Veri Toplamaz • Dış Bağlantı Yok
+        </div>
+
+        <div class="setting-row">
+          <label for="toggle-sound">Ses Efektleri &amp; Konuşma</label>
+          <input type="checkbox" id="toggle-sound" checked>
+        </div>
+
+        <div class="setting-row">
+          <label for="toggle-tr-helpers">Türkçe Yardımcı Etiketler</label>
+          <input type="checkbox" id="toggle-tr-helpers" checked>
+        </div>
+
+        <div class="setting-row">
+          <label for="speech-rate">Konuşma Hızı (0-6 Yaş İçin Yavaş)</label>
+          <select id="speech-rate">
+            <option value="0.72">Yavaş (0-2 Yaş)</option>
+            <option value="0.82" selected>Net &amp; Yumuşak (3-6 Yaş)</option>
+            <option value="0.95">Normal</option>
+          </select>
+        </div>
+
+        <div class="setting-actions" style="display:flex;flex-direction:column;gap:10px;">
+          <button id="btn-install-pwa" class="primary-btn hidden">📲 Uygulamayı Cihaza Yükle</button>
+          <p id="install-hint" class="modal-desc" style="margin:0;font-size:0.82rem;">
+            Tarayıcı menüsünden "Uygulamayı Yükle" veya "Ana Ekrana Ekle" seçerek çevrimdışı uygulama olarak kurabilirsiniz.
+          </p>
+          <button id="btn-reset-progress" class="danger-btn">İlerlemeyi Sıfırla</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
